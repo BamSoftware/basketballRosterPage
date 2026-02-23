@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+    
+    --color-blue-300: #00a2d6;
+    --color-blue-600: #003693;
+    --color-blue-900: #07073d;
+}
+
+@utility flex-center {
+    @apply flex justify-center items-center;
+}
+
+@utility col-center {
+    @apply flex flex-col justify-center items-center;
+}
+
+@utility abs-center {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+html,
+body {
+    width: 100%;
+    background-color: #f4f4f4;
+    color: black;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+@layer components {
+    main {
+        @apply w-full overflow-x-hidden;
+    }
+    nav {
+        @apply fixed z-50 w-full text-white uppercase;
+
+        div {
+            @apply flex md:flex-row flex-col md:justify-between items-center gap-5 py-5 lg:px-12 px-5 mx-auto;
+        }
+
+        a {
+            @apply cursor-pointer text-nowrap md:text-base text-sm;
+        }
+
+        ul {
+            @apply flex-center lg:gap-12 gap-7;
+        }
+        p {
+            @apply text-3xl -mb-2;
+        }
+    }
+    #button {
+        @apply rounded-2xl;
+
+        div {
+            @apply bg-blue-300;
+        }
+    }
+
+    #player-card {
+        @apply rounded-4xl flex container;
+
+        div {
+            @apply bg-white rounded-4xl;
+        }
+    }
+
+    #player-image {
+        @apply max-h-[150px] max-w-[140px];
+    }
+}
